@@ -42,24 +42,6 @@
         padding: 72px 0 88px;
         background: var(--bg);
     }
-    .section-head{
-        margin-bottom: 32px;
-    }
-    .eyebrow{
-        display: inline-block;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--accent-dark);
-        margin-bottom: 14px;
-    }
-    .section-head h2{
-        font-size: clamp(26px, 3.2vw, 38px);
-        line-height: 1.15;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        margin: 0;
-    }
     .faq-item {
         border-bottom: 1px solid var(--border);
     }

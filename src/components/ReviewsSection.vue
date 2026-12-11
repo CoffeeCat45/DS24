@@ -87,23 +87,6 @@
         padding: 72px 0 88px;
         background: var(--bg-alt);
     }
-    .section-head{
-        margin-bottom: 40px;
-    }
-    .eyebrow{
-        display: inline-block;
-        font-size: 13px;
-        text-transform: uppercase;
-        color: var(--accent-dark);
-        margin-bottom: 14px;
-    }
-    .section-head h2{
-        font-size: clamp(26px, 3.2vw, 38px);
-        line-height: 1.15;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        margin: 0;
-    }
     .slider{
         display: flex;
         align-items: center;

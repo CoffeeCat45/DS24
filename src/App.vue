@@ -1,4 +1,5 @@
 <script setup>
+import AppFooter from './components/AppFooter.vue';
 import AppHeader from './components/AppHeader.vue';
 import EcosystemSection from './components/EcosystemSection.vue';
 import FaqSection from './components/FaqSection.vue';
@@ -21,7 +22,7 @@ import UiButton from './components/UiButton.vue';
     <ReviewsSection />
     <FaqSection />
   </main>
-
+  <AppFooter />
 
 
 </template>

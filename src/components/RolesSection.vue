@@ -5,6 +5,10 @@
 <template>
     <section class="roles" id="roles" aria-label="Кому подходит сервис">
         <div class="container">
+            <div class="section-head">
+                <span class="eyebrow">Для кого</span>
+                <h2>Кому подходит наш сервис</h2>
+            </div>
             <div class="roles__grid">
                 <div v-for="role in roles" :key="role.id" class="role">
                     <div class="role__photo">
