@@ -1,6 +1,7 @@
 <script setup>
     import { stats, clients } from '../data/trust.js'
     import { onBeforeUnmount, onMounted, ref } from 'vue'
+    import { asset } from '../utils/asset.js'
 
     const track = ref(null)
     let timer = null
@@ -57,7 +58,7 @@
 
                 <div class="clients__track" ref="track">
                     <div v-for="client in clients" :key="client.alt" class="client">
-                        <img :src="client.src" :alt="client.alt">
+                        <img :src="asset(client.src)" :alt="client.alt">
                     </div>
                 </div>
 

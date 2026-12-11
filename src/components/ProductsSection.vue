@@ -1,5 +1,6 @@
 <script setup>
     import {products} from '../data/products.js'
+    import { asset } from '../utils/asset.js'
 </script>
 
 <template>
@@ -9,7 +10,7 @@
                 <article v-for="product in products" :key="product.id" class="card">
 
                     <div class="card__media">
-                        <img v-if="product.image" :src="product.image" :alt="product.title">
+                        <img v-if="product.image" :src="asset(product.image)" :alt="product.title">
                         <div v-else class="card__fallback" :style="{'--tint': product.tint}">
                             <span class="card__num">{{ product.num }}</span>
                         </div>

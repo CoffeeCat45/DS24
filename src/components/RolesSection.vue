@@ -1,5 +1,6 @@
 <script setup>
     import {roles} from '../data/roles'
+    import { asset } from '../utils/asset.js'
 </script>
 <template>
     <section class="roles" id="roles" aria-label="Кому подходит сервис">
@@ -7,7 +8,7 @@
             <div class="roles__grid">
                 <div v-for="role in roles" :key="role.id" class="role">
                     <div class="role__photo">
-                        <img v-if="role.image" :src="role.image" :alt="role.title">
+                        <img v-if="role.image" :src="asset(role.image)" :alt="role.title">
                         <div v-else class="person"></div>
                     </div>
                     <p class="role__name">{{ role.title }}</p>
