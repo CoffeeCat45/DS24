@@ -12,13 +12,15 @@
     <footer>
         <div class="container">
             <div class="footer__grid">
+
+                <!-- Колонка 1: логотип и слоган -->
                 <div class="footer__col">
                     <a class="footer__logo" href="#">
                         <img :src="logo" alt="Диспетчер 24">
                     </a>
                     <p class="footer__tagline">Контакт-центр и цифровая экосистема для ЖКХ.</p>
                 </div>
-
+                <!-- Колонка 2: якорные ссылки по странице -->
                 <nav class="footer__col" aria-label="Разделы страницы">
                     <h4>разделы</h4>
                     <a class="footer__link" href="#ecosystem">О системе</a>
@@ -28,7 +30,7 @@
                     <a class="footer__link" href="#reviews">Отзывы</a>
                     <a class="footer__link" href="#faq">Вопросы</a>
                 </nav>
-
+                <!-- Колонка 3: ссылки на продукты основного сайта -->
                 <nav class="footer__col" aria-label="Продукты на основном сайте">
                     <h4>Продукты</h4>
                     <a class="footer__link" href="https://ds24.ru" target="_blank" rel="noopener">Контакт-центр ДС24</a>
@@ -37,7 +39,7 @@
                     <a class="footer__link" href="https://ds24.ru" target="_blank" rel="noopener">Приложение жителя</a>
                     <a class="footer__link" href="https://ds24.ru" target="_blank" rel="noopener">Приёмка помещений</a>
                 </nav>
-
+                <!-- Колонка 4: контакты и соцсети -->
                 <div class="footer__col">
                     <h4>Контакты</h4>
                     <a class="footer__phone" href="tel:88002221756">8 (800) 222-17-56</a>
@@ -46,7 +48,7 @@
                     <a class="footer__link" href="https://vk.ru/ds24ru" target="_blank" rel="noopener">Мы во ВКонтакте</a>
                     <a class="footer__link" href="https://ds24.ru" target="_blank" rel="noopener">Основной сайт ds24.ru</a>
                 </div>
-
+                <!-- Нижняя полоса: копирайт, политика, кнопка наверх -->
                 <div class="footer__bar">
                     <span class="footer__legal">
                         © {{ year }} ООО «Удобные решения» ·
@@ -60,10 +62,12 @@
 </template>
 
 <style scoped>
+    /* Футер: фон, верхняя граница */
     footer{
         background: var(--bg-alt);
         border-top: 1px solid var(--border);
     }
+    /* Сетка колонок */
     .footer__grid{
         display: grid;
         grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
@@ -83,6 +87,7 @@
         text-transform: uppercase;
         color: var(--text);
     }
+    /* Ссылки в колонках */
     .footer__link{
         display: block;
         padding: 5px 0;
@@ -110,7 +115,7 @@
         color: var(--muted);
         font-size: 12.5px;
     }
-
+    /* Нижняя полоса: копирайт, политика, кнопка наверх */
     .footer__bar {
         border-top: 1px solid var(--border);
         padding: 18px 0;
@@ -148,7 +153,7 @@
         color: var(--accent-dark);
     }
 
-
+    /* Адаптив */
     @media (max-width: 900px) {
         .footer__grid {
             grid-template-columns: 1fr 1fr;

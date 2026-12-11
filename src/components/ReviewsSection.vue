@@ -3,12 +3,17 @@
     import { asset } from '@/utils/asset';
     import { reviews } from '@/data/reviews';
 
-
+    // Ссылки на DOM-элементы и флаг появления секции
     const track = ref(null)
+    const section = ref(null)
+    const visible = ref(false)
     let timer = null
+    let observer = null
 
+    // Инициалы имени для аватара-заглушки
     const initials = (name) => name.split(' ').map(w => w[0]).join('')
 
+    // Скролл слайдера
     const move = (dir) => {
     const el = track.value
     if (!el) return
@@ -28,6 +33,7 @@
     el.scrollBy({ left: dir * step, behavior: 'smooth' })
     }
 
+    // Остановка и запуск автопрокрутки
     const stop = () => {
     if (timer) clearInterval(timer)
     timer = null
@@ -38,25 +44,44 @@
     timer = setInterval(() => move(1), 5000)
     }
 
-    onMounted(start)
-    onBeforeUnmount(stop)
+    onMounted(() => {
+        start()
+
+        // Анимация появления при скролле
+        observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting){
+                    visible.value = true
+                    observer.disconnect()
+                }
+            },
+            { threshold: 0.15 }
+        )
+        if (section.value) observer.observe(section.value) 
+
+    })
+    onBeforeUnmount(() => {
+        stop()
+        observer?.disconnect()
+    })
 
 
 </script>
 
 <template>
-    <section class="reviews" id="reviews">
+    <!-- Секция отзывов -->
+    <section class="reviews" id="reviews" ref="section">
         <div class="container">
             <div class="section-head">
                 <span class="eyebrow">Отзывы клиентов</span>
                 <h2>Что говорят руководители управляющих компаний</h2>
             </div>
-
+            <!-- Слайдер -->
             <div class="slider" @mouseenter="stop" @mouseleave="start">
                 <button class="nav" aria-label="Предыдущие отзывы" @click="move(-1)">&lt;</button>
 
                 <div class="track" ref="track">
-                    <article v-for="review in reviews" :key="review.id" class="review">
+                    <article v-for="(review, i) in reviews" :key="review.id" class="review" :class="{ 'review--visible': visible }" :style="{ transitionDelay: `${i * 120}ms` }">
                         <div class="review__head">
                             <span class="ava">
                                 <img v-if="review.photo" :src="asset(review.photo)" :alt="review.name">
@@ -73,10 +98,9 @@
                 </div>
 
                 <button class="nav" aria-label="Следующие отзывы" @click="move(1)">&gt;</button>
+            
             </div>
-
         </div>
-
     </section>
 
 
@@ -137,6 +161,17 @@
         display: flex;
         flex-direction: column;
         gap: 16px;
+
+
+        /* Начальное состояние — спрятано в центре */
+        opacity: 0;
+        transform: scale(0.6) translateY(20px);
+        transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        will-change: opacity, transform;
+    }
+    .review--visible {
+        opacity: 1;
+        transform: scale(1) translateY(0);
     }
     .review__head{
         display: flex;
@@ -183,6 +218,8 @@
         font-size: 15px;
         line-height: 1.6;
     }
+
+    /* Адаптив */
     @media (max-width: 960px) {
         .review {
             flex-basis: calc((100% - 24px) / 2);

@@ -6,6 +6,7 @@
     const track = ref(null)
     let timer = null
 
+    // Скролл слайдера клиентов
     const move = (dir) => {
         const el = track.value
         if (!el) return
@@ -23,6 +24,7 @@
         el.scrollBy({ left: dir * (el.clientWidth / 2), behavior: 'smooth' })
     }
 
+    // Остановка и запуск автопрокрутки
     const stop = () => {
         if (timer) clearInterval(timer)
         timer = null
@@ -37,6 +39,7 @@
     onBeforeUnmount(stop)
 </script>
 <template>
+    <!-- Секция «Нам доверяют» -->
     <section class="trust" id="trust">
         <div class="container">
             <div class="section-head">
@@ -45,6 +48,7 @@
                 <p class="section-sub">Цифры, которые проверяются на каждом отчёте: срок, качество, довольный житель.</p>
             </div>
 
+            <!-- Блок статистики -->
             <div class="stats">
                 <div v-for="stat in stats" :key="stat.label" class="stat">
                     <b>{{ stat.value }} <span v-if="stat.suffix">{{ stat.suffix }}</span> </b>
@@ -53,6 +57,7 @@
                 </div>
             </div>
 
+            <!-- Слайдер клиентов -->
             <div class="clients" @mouseenter="stop" @mouseleave="start">
                 <button class="clients__btn" aria-label="Предыдущие компании" @click="move(-1)" >&lt;</button>
 
@@ -174,6 +179,8 @@
         max-width: 82%;
         object-fit: contain;
     }
+
+    /* Адаптив */
     @media (max-width: 960px) {
         .stats {
             grid-template-columns: repeat(2, 1fr);

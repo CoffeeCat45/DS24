@@ -4,6 +4,7 @@
 </script>
 
 <template>
+    <!-- Секция-баннер с изображением экосистемы -->
     <section class="ecosystem" id="system">
         <div class="container">
             <div class="ecosystem__image">
@@ -27,6 +28,8 @@
         max-width: 650px;
         height: auto;
     }
+    
+    /* Мобильный: убираем отступы */
     @media (max-width: 600px) {
     .ecosystem {
         padding: 0;

@@ -4,11 +4,12 @@
 </script>
 
 <template>
+    <!-- Секция продуктов экосистемы: сетка карточек -->
     <section class="products" id="products" aria-label="Продукты экосистемы">
         <div class="container">
             <div class="products__grid">
                 <article v-for="product in products" :key="product.id" class="card">
-
+                    <!-- Медиа карточки -->
                     <div class="card__media">
                         <img v-if="product.image" :src="asset(product.image)" :alt="product.title">
                         <div v-else class="card__fallback" :style="{'--tint': product.tint}">
@@ -16,6 +17,7 @@
                         </div>
                     </div>
 
+                    <!-- Тело карточки -->
                     <div class="card__body">
                         <h3 class="card__title">{{ product.title }}</h3>
                         <p class="card__text">{{ product.text }}</p>
@@ -114,7 +116,7 @@
     .card__link:hover {
         text-decoration: underline;
     }
-
+    
     @media (max-width: 760px) {
         .products{
             padding: 38px 0 54px;

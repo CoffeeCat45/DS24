@@ -33,6 +33,7 @@ import logo from '../assets/logo.svg';
 
 
 <style scoped>
+    /* Шапка */
     .header{
         position: sticky;
         top: 0;
@@ -61,8 +62,7 @@ import logo from '../assets/logo.svg';
         width: auto;
     }
 
-
-
+    /* Навигация */
     nav{
         display: flex;
         gap: 22px;
@@ -76,7 +76,6 @@ import logo from '../assets/logo.svg';
         align-items: center;
         gap: 16px;
     }
-
 
 
     .header__badge{
@@ -101,7 +100,8 @@ import logo from '../assets/logo.svg';
         font-size: 14px;
         white-space: nowrap;
     }
-
+    /* Адаптив */
+    
     @media (max-width: 1020px) {
         .nav {
             display: none;

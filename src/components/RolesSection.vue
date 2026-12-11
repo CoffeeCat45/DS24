@@ -3,6 +3,7 @@
     import { asset } from '../utils/asset.js'
 </script>
 <template>
+    <!-- Секция «Для кого» -->
     <section class="roles" id="roles" aria-label="Кому подходит сервис">
         <div class="container">
             <div class="section-head">
@@ -10,6 +11,7 @@
                 <h2>Кому подходит наш сервис</h2>
             </div>
             <div class="roles__grid">
+                <!-- Карточка роли -->
                 <div v-for="role in roles" :key="role.id" class="role">
                     <div class="role__photo">
                         <img v-if="role.image" :src="asset(role.image)" :alt="role.title">
@@ -85,7 +87,7 @@
         max-width: 250px;
     }
 
-
+    /* Адаптив */
     @media (max-width: 860px) {
         .roles__grid{
             grid-template-columns: repeat(2, 1fr);

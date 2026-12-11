@@ -2,14 +2,17 @@
     import { ref } from 'vue';
     import { faq } from '@/data/faq';
 
+    // ID открытого вопроса (null = все закрыты)
     const openId = ref(null)
 
+    // Переключение: если тот же вопрос — закрыть, иначе открыть новый
     const toggle = (id) => {
         openId.value = openId.value === id ? null : id
     }
 </script>
 
 <template>
+    <!-- Секция FAQ: список вопросов-аккордеонов -->
     <section class="faq" id="faq">
         <div class="container">
             <div class="section-head">
@@ -19,11 +22,14 @@
 
             <div class="faq__list">
                 <div v-for="item in faq" :key="item.id"  class="faq-item" :class="{ open: openId === item.id }">
+                    
+                    <!-- Кнопка-вопрос: клик открывает/закрывает ответ -->
                     <button class="faq-item__q" :aria-expanded="openId === item.id" @click="toggle(item.id)">
                         {{ item.q }}
                         <span class="faq-icon"></span>
                     </button>
 
+                    <!-- Раскрывающийся ответ -->
                     <div class="faq-item__body">
                         <div>
                             <p class="faq-item__a">{{ item.a }}</p>
@@ -69,6 +75,7 @@
     .faq-item.open .faq-item__q{
         color: var(--accent-dark);
     }
+    /* Иконка-плюс */
     .faq-icon{
         flex: none;
         width: 28px;
@@ -104,6 +111,7 @@
         color: #fff;
     }
 
+    /* Тело ответа */
     .faq-item__body {
         display: grid;
         grid-template-rows: 0fr;
@@ -136,6 +144,8 @@
         text-decoration: underline;
     }
 
+
+    /* Адаптив */
     @media (max-width: 600px) {
         .faq {
             padding: 48px 0 64px;
