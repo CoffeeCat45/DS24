@@ -196,5 +196,13 @@
         .review {
             flex-basis: 100%;
         }
+        .nav {
+            display: none;
+        }
+
+        .slider {
+            gap: 0;
+        }
     }
+    
 </style>
