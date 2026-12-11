@@ -1,0 +1,39 @@
+/* Переменные */
+:root {
+  --bg: #ffffff; /* основной фон */
+  --bg-alt: #f5f7fa; /* фон для чередующихся секций */
+  --text: #111827; /* основной цвет текста */
+  --muted: #6b7280; /* приглушённый текст (подписи, описания) */
+  --border: #e5e7eb; /* границы карточек */
+  --accent: #2563eb; /* основной акцент (синий) */
+  --accent-dark: #1d4ed8; /* акцент при наведении */
+  --accent-soft: #eff6ff; /* мягкий фон для бейджей */
+  --accent-line: #bfdbfe; /* тонкая граница для акцента */
+  --radius: 14px;
+}
+
+/*Сброс стилей*/
+* {
+  box-sizing: border-box; /* padding не увеличивает размер блока */
+}
+
+html {
+  scroll-behavior: smooth; /* плавный скролл по якорям */
+  scroll-padding-top: 84px; /*высота header*/
+}
+
+body {
+  margin: 0;
+  font-family: "Open Sans", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+a{
+  text-decoration: none;
+}
