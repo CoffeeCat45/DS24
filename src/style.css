@@ -14,7 +14,7 @@
 
 /*Сброс стилей*/
 * {
-  box-sizing: border-box; /* padding не увеличивает размер блока */
+  box-sizing: border-box;
 }
 
 html {
@@ -68,4 +68,14 @@ a{
   line-height: 1.65;
   margin: 14px 0 0;
   max-width: 720px;
+}
+
+/* Inter для мелких акцентных элементов */
+.eyebrow,
+.badge,
+.footer__note,
+.footer__legal,
+.stat b span {
+    font-family: "Inter", Arial, sans-serif;
+    letter-spacing: 0.02em;
 }
